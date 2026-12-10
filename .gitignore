@@ -1,0 +1,5 @@
+.env
+data/reports/
+data/faiss_index/
+__pycache__/
+.venv/

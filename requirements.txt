@@ -1,0 +1,23 @@
+# --- orchestration: LangGraph (state graphs + tool-calling agent) ---
+langgraph>=1.0
+# --- MCP: servers (mcp) and the client bridge that turns MCP tools into LangGraph tools ---
+mcp>=1.12,<2
+langchain-mcp-adapters>=0.1.9
+# --- chat-model clients LangGraph calls (provider adapters only; pick the one you use) ---
+langchain-groq>=0.2
+# langchain-openai>=0.2
+# langchain-google-genai>=2.0
+# langchain-anthropic>=0.3
+# --- retrieval (used directly, no LangChain wrappers) ---
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+pypdf>=4.0
+numpy>=1.26
+# --- web app (FastAPI serves the API + the static UI in ./web) ---
+fastapi>=0.115
+uvicorn>=0.30
+# --- data ---
+yfinance>=0.2.50
+pandas>=2.0
+requests>=2.31
+python-dotenv>=1.0
