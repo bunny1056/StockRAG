@@ -1,0 +1,29 @@
+{
+  "_comment": "MCP servers the LangGraph agent connects to. 'command' servers run over stdio; set 'url' to use an already-running streamable-http server instead. Set enabled=true to turn on the optional ones.",
+  "servers": {
+    "filings": {
+      "enabled": true,
+      "description": "Semantic search over the indexed annual reports / concalls / decks (own server)",
+      "command": "{python}",
+      "args": ["-m", "mcp_servers.filings_server"]
+    },
+    "market": {
+      "enabled": true,
+      "description": "Live prices, valuation and annual financials from Yahoo Finance (own server)",
+      "command": "{python}",
+      "args": ["-m", "mcp_servers.market_server"]
+    },
+    "fetch": {
+      "enabled": false,
+      "description": "Fetch any web page as markdown, e.g. a fresh NSE/BSE announcement or press release (needs uv: https://docs.astral.sh/uv/)",
+      "command": "uvx",
+      "args": ["mcp-server-fetch"]
+    },
+    "reports-files": {
+      "enabled": false,
+      "description": "Read-only-style file access to the downloaded PDFs folder (needs Node.js)",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "{reports_dir}"]
+    }
+  }
+}
